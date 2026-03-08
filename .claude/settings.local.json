@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx next build:*)",
+      "Bash(curl:*)",
+      "Bash(python3:*)",
+      "WebFetch(domain:hacker-news.firebaseio.com)",
+      "WebFetch(domain:api.spacexdata.com)",
+      "WebFetch(domain:api.nasa.gov)",
+      "WebFetch(domain:en.wikipedia.org)",
+      "WebFetch(domain:uselessfacts.jsph.pl)",
+      "WebFetch(domain:api.frankfurter.app)",
+      "WebFetch(domain:dev.to)",
+      "WebFetch(domain:api.coindesk.com)",
+      "WebFetch(domain:api.coingecko.com)",
+      "WebFetch(domain:www.boredapi.com)",
+      "WebFetch(domain:api.quotable.io)",
+      "WebFetch(domain:zenquotes.io)",
+      "WebFetch(domain:api.adviceslip.com)",
+      "WebFetch(domain:api.github.com)",
+      "WebFetch(domain:api.open-notify.org)",
+      "WebFetch(domain:catfact.ninja)",
+      "WebFetch(domain:dog.ceo)"
+    ]
+  }
+}
