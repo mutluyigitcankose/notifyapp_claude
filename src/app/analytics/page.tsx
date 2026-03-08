@@ -77,9 +77,15 @@ export default function AnalyticsPage() {
   const statusDist = {
     todo: (tasks || []).filter((t) => t.status === "todo").length,
     in_progress: (tasks || []).filter((t) => t.status === "in_progress").length,
+    review: (tasks || []).filter((t) => t.status === "review").length,
     done: completedTasks.length,
     cancelled: (tasks || []).filter((t) => t.status === "cancelled").length,
   };
+
+  // Time tracking stats
+  const totalTimeSpent = (tasks || []).reduce((sum, t) => sum + (t.timeSpent || 0), 0);
+  const totalTimeEstimate = (tasks || []).reduce((sum, t) => sum + (t.timeEstimate || 0), 0);
+  const overdueTasks = activeTasks.filter((t) => t.dueDate && t.dueDate < new Date().toISOString().split("T")[0]);
 
   const totalTasks = (tasks || []).length;
   const completionRate =
@@ -270,6 +276,12 @@ export default function AnalyticsPage() {
                     value: statusDist.in_progress,
                     color: "bg-blue-500",
                     dotColor: "bg-blue-500",
+                  },
+                  {
+                    label: "İnceleme",
+                    value: statusDist.review,
+                    color: "bg-purple-500",
+                    dotColor: "bg-purple-500",
                   },
                   {
                     label: "Tamamlanan",

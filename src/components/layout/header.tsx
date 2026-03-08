@@ -9,6 +9,7 @@ import {
   Target,
   StickyNote,
   BarChart3,
+  CalendarDays,
   Sun,
   Moon,
   Search,
@@ -18,11 +19,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import { GlobalSearch } from "@/components/layout/global-search";
+import { NotificationCenter } from "@/components/layout/notification-center";
 
 const navItems = [
   { href: "/", label: "Panel", icon: LayoutDashboard },
   { href: "/tasks", label: "Görevler", icon: ListTodo },
   { href: "/projects", label: "Projeler", icon: FolderKanban },
+  { href: "/calendar", label: "Takvim", icon: CalendarDays },
   { href: "/habits", label: "Alışkanlıklar", icon: Target },
   { href: "/notes", label: "Notlar", icon: StickyNote },
   { href: "/analytics", label: "Analitik", icon: BarChart3 },
@@ -123,6 +126,9 @@ export function Header() {
               >
                 <Search className="h-4 w-4" />
               </Button>
+
+              {/* Bildirim Merkezi */}
+              <NotificationCenter />
 
               {/* Tema Değiştirici */}
               <Button size="icon" variant="ghost" onClick={toggleTheme}>

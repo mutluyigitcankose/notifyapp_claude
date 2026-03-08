@@ -8,8 +8,8 @@ import {
   FolderKanban,
   Target,
   StickyNote,
-  TrendingUp,
-  Zap,
+  AlertTriangle,
+  Bell,
 } from "lucide-react";
 
 interface StatCardProps {
@@ -17,10 +17,11 @@ interface StatCardProps {
   label: string;
   value: string | number;
   sub?: string;
+  subColor?: string;
   gradient: string;
 }
 
-function StatCard({ icon, label, value, sub, gradient }: StatCardProps) {
+function StatCard({ icon, label, value, sub, subColor, gradient }: StatCardProps) {
   return (
     <div className="flex items-center gap-3 p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] card-hover">
       <div className={`rounded-xl p-2.5 ${gradient}`}>{icon}</div>
@@ -29,7 +30,7 @@ function StatCard({ icon, label, value, sub, gradient }: StatCardProps) {
         <p className="text-xs text-[var(--muted-foreground)]">
           {label}
           {sub && (
-            <span className="text-emerald-500 ml-1">{sub}</span>
+            <span className={`ml-1 ${subColor || "text-emerald-500"}`}>{sub}</span>
           )}
         </p>
       </div>
@@ -42,8 +43,8 @@ export function StatsBar() {
 
   if (loading) {
     return (
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        {[1, 2, 3, 4].map((i) => (
+      <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
+        {[1, 2, 3, 4, 5].map((i) => (
           <Skeleton key={i} className="h-20" />
         ))}
       </div>
@@ -58,12 +59,13 @@ export function StatsBar() {
       : 0;
 
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+    <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
       <StatCard
         icon={<CheckSquare className="h-5 w-5 text-blue-400" />}
         label="Aktif Görev"
-        value={data.tasks.todo + data.tasks.inProgress}
-        sub={`%${taskCompletion} tamamlandı`}
+        value={data.tasks.todo + data.tasks.inProgress + (data.tasks.review || 0)}
+        sub={data.tasks.overdue > 0 ? `${data.tasks.overdue} gecikmiş` : `%${taskCompletion} tamamlandı`}
+        subColor={data.tasks.overdue > 0 ? "text-red-400" : "text-emerald-500"}
         gradient="bg-blue-500/15"
       />
       <StatCard
@@ -83,6 +85,14 @@ export function StatsBar() {
         label="Not"
         value={data.notes.total}
         gradient="bg-amber-500/15"
+      />
+      <StatCard
+        icon={<Bell className="h-5 w-5 text-red-400" />}
+        label="Bildirim"
+        value={data.notifications?.unread || 0}
+        sub="okunmamış"
+        subColor="text-red-400"
+        gradient="bg-red-500/15"
       />
     </div>
   );

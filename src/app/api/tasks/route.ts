@@ -25,7 +25,7 @@ export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
     const validated = createTaskSchema.parse(body);
-    const newTask = store.addTask(validated);
+    const newTask = store.addTask(validated as any);
     return NextResponse.json(newTask, { status: 201 });
   } catch (error: any) {
     if (error.name === "ZodError") return NextResponse.json({ error: "Geçersiz veri" }, { status: 400 });

@@ -1,4 +1,68 @@
+// ── Label Types ────────────────────────────────────────────────────────
+export interface Label {
+  id: number;
+  name: string;
+  color: string;
+}
+
+// ── Subtask Types ─────────────────────────────────────────────────────
+export interface Subtask {
+  id: number;
+  title: string;
+  completed: boolean;
+  order: number;
+}
+
+// ── Comment Types ─────────────────────────────────────────────────────
+export interface Comment {
+  id: number;
+  taskId: number;
+  text: string;
+  author: string;
+  createdAt: string;
+}
+
+// ── Activity Log Types ────────────────────────────────────────────────
+export interface ActivityLog {
+  id: number;
+  taskId: number;
+  action: string; // "created" | "status_changed" | "priority_changed" | "comment_added" | "subtask_completed" etc.
+  detail: string;
+  createdAt: string;
+}
+
+// ── Reminder Types ────────────────────────────────────────────────────
+export interface Reminder {
+  id: number;
+  taskId: number;
+  time: string; // ISO datetime
+  message: string;
+  triggered: boolean;
+}
+
+// ── Notification Types ────────────────────────────────────────────────
+export interface AppNotification {
+  id: number;
+  title: string;
+  message: string;
+  type: "info" | "warning" | "success" | "error" | "reminder";
+  read: boolean;
+  link?: string;
+  createdAt: string;
+}
+
 // ── Project Types ──────────────────────────────────────────────────────
+export interface Milestone {
+  id: number;
+  projectId: number;
+  title: string;
+  description: string | null;
+  dueDate: string | null;
+  completed: boolean;
+  completedAt: string | null;
+  order: number;
+}
+
 export interface Project {
   id: number;
   name: string;
@@ -8,6 +72,9 @@ export interface Project {
   icon: string;
   progress: number;
   deadline: string | null;
+  startDate: string | null;
+  milestones: Milestone[];
+  taskCounts?: { todo: number; inProgress: number; done: number };
   createdAt: string;
   updatedAt: string;
 }
@@ -19,10 +86,19 @@ export interface Task {
   title: string;
   description: string | null;
   priority: "low" | "medium" | "high" | "urgent";
-  status: "todo" | "in_progress" | "done" | "cancelled";
+  status: "todo" | "in_progress" | "review" | "done" | "cancelled";
   dueDate: string | null;
+  startDate: string | null;
   completedAt: string | null;
   order: number;
+  labels: Label[];
+  subtasks: Subtask[];
+  comments: Comment[];
+  activityLog: ActivityLog[];
+  timeEstimate: number | null; // minutes
+  timeSpent: number | null; // minutes
+  reminder: Reminder | null;
+  assignee: string | null;
   createdAt: string;
   updatedAt: string;
   projectName?: string | null;
@@ -70,9 +146,11 @@ export interface DashboardStats {
   tasks: {
     todo: number;
     inProgress: number;
+    review: number;
     done: number;
     cancelled: number;
     total: number;
+    overdue: number;
   };
   projects: {
     active: number;
@@ -85,6 +163,23 @@ export interface DashboardStats {
     total: number;
   };
   urgentTasks: Task[];
+  upcomingDeadlines: Task[];
+  notifications: {
+    unread: number;
+  };
+}
+
+// ── Calendar Event Types ──────────────────────────────────────────────
+export interface CalendarEvent {
+  id: string;
+  title: string;
+  date: string;
+  type: "task_due" | "task_start" | "milestone" | "reminder" | "project_deadline";
+  color: string;
+  taskId?: number;
+  projectId?: number;
+  priority?: string;
+  status?: string;
 }
 
 // ── Weather Types ──────────────────────────────────────────────────────
@@ -161,4 +256,13 @@ export interface Quote {
 export interface FunFact {
   text: string;
   source: string;
+}
+
+// ── Kanban Column Type ────────────────────────────────────────────────
+export interface KanbanColumn {
+  id: string;
+  title: string;
+  status: Task["status"];
+  color: string;
+  icon: string;
 }
